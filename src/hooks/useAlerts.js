@@ -5,16 +5,18 @@ export function useAlerts() {
   const checkTemp = useCallback((temperature, aquarium) => {
     const temp = parseFloat(temperature)
     if (isNaN(temp)) return false
-    const min = parseFloat(aquarium.min_temp)
-    const max = parseFloat(aquarium.max_temp)
-    if (isNaN(min) || isNaN(max)) return false
-    return temp < min || temp > max
+    const a = parseFloat(aquarium.min_temp)
+    const b = parseFloat(aquarium.max_temp)
+    if (isNaN(a) || isNaN(b)) return false
+    const lower = Math.min(a, b)
+    const upper = Math.max(a, b)
+    return temp < lower || temp > upper
   }, [])
 
   const triggerAlert = useCallback((temperature, aquarium) => {
     const temp = parseFloat(temperature)
-    const min = parseFloat(aquarium.min_temp)
-    const direction = temp < min ? 'baja' : 'alta'
+    const lower = Math.min(parseFloat(aquarium.min_temp), parseFloat(aquarium.max_temp))
+    const direction = temp < lower ? 'baja' : 'alta'
     if ('vibrate' in navigator) navigator.vibrate([200, 100, 200])
     toast.error(`🌡️ ALERTA: ${aquarium.name} — Temperatura ${direction} (${temp}°C)`, {
       duration: 5000,

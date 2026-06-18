@@ -19,7 +19,7 @@ export function TempInput({ aquarium, onSave, onCancel, isSaving }) {
     <div className="flex flex-col gap-4">
       <div className="text-center">
         <h2 className="text-xl font-bold text-text">{aquarium.name}</h2>
-        <p className="text-muted text-sm">{aquarium.zones?.name} · {aquarium.min_temp}°–{aquarium.max_temp}°C</p>
+        <p className="text-muted text-sm">{aquarium.zones?.name} · {Math.min(parseFloat(aquarium.min_temp), parseFloat(aquarium.max_temp))}°–{Math.max(parseFloat(aquarium.min_temp), parseFloat(aquarium.max_temp))}°C</p>
         {aquarium.last_reading && (
           <p className="text-muted text-xs mt-1">Última: <span className="font-mono text-text">{aquarium.last_reading}°C</span></p>
         )}
@@ -43,7 +43,7 @@ export function TempInput({ aquarium, onSave, onCancel, isSaving }) {
 
       {isAlert && (
         <div className="bg-alert/10 border border-alert rounded-xl px-4 py-2 text-alert text-sm text-center font-semibold">
-          ⚠ Fuera de rango ({aquarium.min_temp}°C – {aquarium.max_temp}°C)
+          ⚠ Fuera de rango ({Math.min(parseFloat(aquarium.min_temp), parseFloat(aquarium.max_temp))}°C – {Math.max(parseFloat(aquarium.min_temp), parseFloat(aquarium.max_temp))}°C)
         </div>
       )}
 
